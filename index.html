@@ -82,59 +82,78 @@
   <main class="container" style="padding:0 20px 40px;">
     <!-- ÜLEMINE PANEEL: KEHAKAART + FILTRID -->
     <div class="top-panel">
-      <!-- KLIKKITAV KEHAKAART -->
-      <div class="card">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-          <strong style="font-size:14px;">Kliki keha peal lihasgrupil</strong>
-          <span id="selected-muscle-badge" class="tag tag-blue">Kõik lihased</span>
-        </div>
-        <div class="body-wrap">
+             <div class="body-wrap">
           <!-- ESIKÜLG -->
           <div style="text-align:center;">
-            <div style="font-size:10px; color:#9ca3af; margin-bottom:4px;">ESIKÜLG</div>
-            <svg width="130" height="240" viewBox="0 0 120 220">
-              <circle cx="60" cy="20" r="12" fill="#2d3345" />
-              <rect x="54" y="32" width="12" height="8" fill="#2d3345" />
+            <div style="font-size:10px; color:#9ca3af; margin-bottom:4px; letter-spacing:0.08em;">ESIKÜLG</div>
+            <svg width="155" height="260" viewBox="0 0 180 300">
+              <!-- Pea ja kael -->
+              <path d="M77,20 C77,10 103,10 103,20 L101,34 C101,40 79,40 79,34 Z" fill="#2d3345" stroke="#141824" stroke-width="1.5"/>
+              <path d="M81,38 L99,38 L103,48 L77,48 Z" fill="#2d3345" stroke="#141824" stroke-width="1.5"/>
+              <!-- Trapets -->
+              <path class="muscle" data-m="back" onclick="selectMuscle('back')" d="M62,52 L81,44 L99,44 L118,52 L106,56 L74,56 Z"/>
               <!-- Õlad -->
-              <circle class="muscle" data-m="shoulders" onclick="selectMuscle('shoulders')" cx="35" cy="52" r="9" />
-              <circle class="muscle" data-m="shoulders" onclick="selectMuscle('shoulders')" cx="85" cy="52" r="9" />
+              <path class="muscle" data-m="shoulders" onclick="selectMuscle('shoulders')" d="M62,52 C52,53 46,62 47,74 L58,72 L64,56 Z"/>
+              <path class="muscle" data-m="shoulders" onclick="selectMuscle('shoulders')" d="M118,52 C128,53 134,62 133,74 L122,72 L116,56 Z"/>
               <!-- Rind -->
-              <path class="muscle" data-m="chest" onclick="selectMuscle('chest')" d="M42,46 L59,46 L59,68 L41,65 Z" />
-              <path class="muscle" data-m="chest" onclick="selectMuscle('chest')" d="M61,46 L78,46 L79,65 L61,68 Z" />
+              <path class="muscle" data-m="chest" onclick="selectMuscle('chest')" d="M64,55 L89,55 L89,82 C76,84 64,79 62,72 Z"/>
+              <path class="muscle" data-m="chest" onclick="selectMuscle('chest')" d="M116,55 L91,55 L91,82 C104,84 116,79 118,72 Z"/>
               <!-- Kõht -->
-              <rect class="muscle" data-m="core" onclick="selectMuscle('core')" x="46" y="70" width="28" height="38" rx="4" />
-              <!-- Biitseps -->
-              <rect class="muscle" data-m="arms" onclick="selectMuscle('arms')" x="24" y="62" width="10" height="26" rx="4" />
-              <rect class="muscle" data-m="arms" onclick="selectMuscle('arms')" x="86" y="62" width="10" height="26" rx="4" />
-              <!-- Reie esiosa -->
-              <path class="muscle" data-m="legs" onclick="selectMuscle('legs')" d="M42,112 L58,112 L56,164 L44,164 Z" />
-              <path class="muscle" data-m="legs" onclick="selectMuscle('legs')" d="M62,112 L78,112 L76,164 L64,164 Z" />
+              <path class="muscle" data-m="core" onclick="selectMuscle('core')" d="M66,80 L114,80 L108,136 L72,136 Z"/>
+              <!-- Käed (Biitseps + Küünarvars + Käelaba) -->
+              <path class="muscle" data-m="arms" onclick="selectMuscle('arms')" d="M47,74 L58,72 L56,106 L43,104 Z"/>
+              <path class="muscle" data-m="arms" onclick="selectMuscle('arms')" d="M133,74 L122,72 L124,106 L137,104 Z"/>
+              <path class="muscle" data-m="arms" onclick="selectMuscle('arms')" d="M43,105 L56,107 L48,144 L36,142 Z"/>
+              <path class="muscle" data-m="arms" onclick="selectMuscle('arms')" d="M137,105 L124,107 L132,144 L144,142 Z"/>
+              <!-- Labakäed sõrmedega -->
+              <path d="M36,143 L47,145 L44,162 L38,162 L34,155 Z" fill="#2d3345" stroke="#141824" stroke-width="1.2"/>
+              <path d="M144,143 L133,145 L136,162 L142,162 L146,155 Z" fill="#2d3345" stroke="#141824" stroke-width="1.2"/>
+              <!-- Vaagen -->
+              <path d="M72,136 L108,136 L112,152 L90,162 L68,152 Z" fill="#2d3345" stroke="#141824" stroke-width="1.5"/>
+              <!-- Reied -->
+              <path class="muscle" data-m="legs" onclick="selectMuscle('legs')" d="M68,152 L89,162 L86,214 L67,214 C64,190 64,170 68,152 Z"/>
+              <path class="muscle" data-m="legs" onclick="selectMuscle('legs')" d="M112,152 L91,162 L94,214 L113,214 C116,190 116,170 112,152 Z"/>
+              <!-- Põlved -->
+              <ellipse cx="77" cy="220" rx="9" ry="6" fill="#2d3345" stroke="#141824" stroke-width="1.5"/>
+              <ellipse cx="103" cy="220" rx="9" ry="6" fill="#2d3345" stroke="#141824" stroke-width="1.5"/>
               <!-- Sääred -->
-              <rect class="muscle" data-m="legs" onclick="selectMuscle('legs')" x="45" y="168" width="10" height="44" rx="4" />
-              <rect class="muscle" data-m="legs" onclick="selectMuscle('legs')" x="65" y="168" width="10" height="44" rx="4" />
+              <path class="muscle" data-m="legs" onclick="selectMuscle('legs')" d="M68,226 L86,226 L83,276 L71,276 C66,260 66,240 68,226 Z"/>
+              <path class="muscle" data-m="legs" onclick="selectMuscle('legs')" d="M112,226 L94,226 L97,276 L109,276 C114,260 114,240 112,226 Z"/>
+              <!-- Jalalabad -->
+              <path d="M71,276 L83,276 L85,290 L67,290 Z" fill="#2d3345"/>
+              <path d="M109,276 L97,276 L95,290 L113,290 Z" fill="#2d3345"/>
             </svg>
           </div>
 
           <!-- TAGAKÜLG -->
           <div style="text-align:center;">
-            <div style="font-size:10px; color:#9ca3af; margin-bottom:4px;">TAGASI</div>
-            <svg width="130" height="240" viewBox="0 0 120 220">
-              <circle cx="60" cy="20" r="12" fill="#2d3345" />
-              <!-- Ülaselg ja lailihas -->
-              <polygon class="muscle" data-m="back" onclick="selectMuscle('back')" points="40,42 60,35 80,42 74,90 46,90" />
-              <!-- Õla tagaosa -->
-              <circle class="muscle" data-m="shoulders" onclick="selectMuscle('shoulders')" cx="35" cy="52" r="8" />
-              <circle class="muscle" data-m="shoulders" onclick="selectMuscle('shoulders')" cx="85" cy="52" r="8" />
-              <!-- Triitseps -->
-              <rect class="muscle" data-m="arms" onclick="selectMuscle('arms')" x="24" y="62" width="10" height="26" rx="4" />
-              <rect class="muscle" data-m="arms" onclick="selectMuscle('arms')" x="86" y="62" width="10" height="26" rx="4" />
-              <!-- Tuhar ja reie tagaosa -->
-              <circle class="muscle" data-m="legs" onclick="selectMuscle('legs')" cx="51" cy="116" r="11" />
-              <circle class="muscle" data-m="legs" onclick="selectMuscle('legs')" cx="69" cy="116" r="11" />
-              <rect class="muscle" data-m="legs" onclick="selectMuscle('legs')" x="43" y="129" width="14" height="35" rx="5" />
-              <rect class="muscle" data-m="legs" onclick="selectMuscle('legs')" x="63" y="129" width="14" height="35" rx="5" />
-              <rect class="muscle" data-m="legs" onclick="selectMuscle('legs')" x="44" y="168" width="11" height="44" rx="5" />
-              <rect class="muscle" data-m="legs" onclick="selectMuscle('legs')" x="65" y="168" width="11" height="44" rx="5" />
+            <div style="font-size:10px; color:#9ca3af; margin-bottom:4px; letter-spacing:0.08em;">TAGASI</div>
+            <svg width="155" height="260" viewBox="0 0 180 300">
+              <path d="M77,20 C77,10 103,10 103,20 L101,34 C101,40 79,40 79,34 Z" fill="#2d3345" stroke="#141824" stroke-width="1.5"/>
+              <path d="M81,38 L99,38 L103,48 L77,48 Z" fill="#2d3345" stroke="#141824" stroke-width="1.5"/>
+              <!-- Õlad -->
+              <path class="muscle" data-m="shoulders" onclick="selectMuscle('shoulders')" d="M62,52 C52,53 46,62 47,74 L58,72 L64,56 Z"/>
+              <path class="muscle" data-m="shoulders" onclick="selectMuscle('shoulders')" d="M118,52 C128,53 134,62 133,74 L122,72 L116,56 Z"/>
+              <!-- Selg (Ülaselg + Lailihas + Alaselg) -->
+              <path class="muscle" data-m="back" onclick="selectMuscle('back')" d="M64,52 L81,44 L99,44 L116,52 L114,86 L90,134 L66,86 Z"/>
+              <!-- Käed (Triitseps + Küünarvars) -->
+              <path class="muscle" data-m="arms" onclick="selectMuscle('arms')" d="M47,74 L58,72 L56,106 L43,104 Z"/>
+              <path class="muscle" data-m="arms" onclick="selectMuscle('arms')" d="M133,74 L122,72 L124,106 L137,104 Z"/>
+              <path class="muscle" data-m="arms" onclick="selectMuscle('arms')" d="M43,105 L56,107 L48,144 L36,142 Z"/>
+              <path class="muscle" data-m="arms" onclick="selectMuscle('arms')" d="M137,105 L124,107 L132,144 L144,142 Z"/>
+              <path d="M36,143 L47,145 L44,162 L38,162 L34,155 Z" fill="#2d3345"/>
+              <path d="M144,143 L133,145 L136,162 L142,162 L146,155 Z" fill="#2d3345"/>
+              <!-- Tuhar -->
+              <path class="muscle" data-m="legs" onclick="selectMuscle('legs')" d="M70,134 L90,134 L90,164 C78,166 68,160 68,150 Z"/>
+              <path class="muscle" data-m="legs" onclick="selectMuscle('legs')" d="M110,134 L90,134 L90,164 C102,166 112,160 112,150 Z"/>
+              <!-- Reie tagaosa -->
+              <path class="muscle" data-m="legs" onclick="selectMuscle('legs')" d="M68,160 L89,164 L86,216 L67,216 Z"/>
+              <path class="muscle" data-m="legs" onclick="selectMuscle('legs')" d="M112,160 L91,164 L94,216 L113,216 Z"/>
+              <!-- Sääred -->
+              <path class="muscle" data-m="legs" onclick="selectMuscle('legs')" d="M68,222 L86,222 L83,276 L71,276 Z"/>
+              <path class="muscle" data-m="legs" onclick="selectMuscle('legs')" d="M112,222 L94,222 L97,276 L109,276 Z"/>
+              <path d="M71,276 L83,276 L85,290 L67,290 Z" fill="#2d3345"/>
+              <path d="M109,276 L97,276 L95,290 L113,290 Z" fill="#2d3345"/>
             </svg>
           </div>
         </div>
@@ -209,40 +228,60 @@
           </a>
         </div>
 
-        <!-- PAREM: Lihased töötasid -->
-        <div style="background:#0d1017; border:1px solid #262b3d; border-radius:14px; padding:16px;">
-          <div style="font-size:13px; font-weight:700; margin-bottom:4px;">Lihased töötasid</div>
-          <div style="font-size:11px; color:#9ca3af; margin-bottom:12px;">
-            <span style="color:#ef4444;">●</span> Punane = peamine &nbsp;|&nbsp; <span style="color:#f59e0b;">●</span> Kollane = teisejärguline
-          </div>
-
-          <div style="display:flex; justify-content:space-around; align-items:center;">
+                 <div style="display:flex; justify-content:space-around; align-items:center;">
             <!-- ESIKÜLG -->
-            <svg width="105" height="200" viewBox="0 0 120 220">
-              <circle cx="60" cy="20" r="12" fill="#2d3345" />
-              <circle id="dm-shoulders-f1" class="dm-part" cx="35" cy="52" r="9" fill="#374151" />
-              <circle id="dm-shoulders-f2" class="dm-part" cx="85" cy="52" r="9" fill="#374151" />
-              <path id="dm-chest-1" class="dm-part" d="M42,46 L59,46 L59,68 L41,65 Z" fill="#374151" />
-              <path id="dm-chest-2" class="dm-part" d="M61,46 L78,46 L79,65 L61,68 Z" fill="#374151" />
-              <rect id="dm-core" class="dm-part" x="46" y="70" width="28" height="38" rx="4" fill="#374151" />
-              <rect id="dm-biceps-1" class="dm-part" x="24" y="62" width="10" height="26" rx="4" fill="#374151" />
-              <rect id="dm-biceps-2" class="dm-part" x="86" y="62" width="10" height="26" rx="4" fill="#374151" />
-              <path id="dm-quads-1" class="dm-part" d="M42,112 L58,112 L56,164 L44,164 Z" fill="#374151" />
-              <path id="dm-quads-2" class="dm-part" d="M62,112 L78,112 L76,164 L64,164 Z" fill="#374151" />
+            <svg width="120" height="210" viewBox="0 0 180 300">
+              <path d="M77,20 C77,10 103,10 103,20 L101,34 C101,40 79,40 79,34 Z" fill="#2d3345" stroke="#141824" stroke-width="1.5"/>
+              <path d="M81,38 L99,38 L103,48 L77,48 Z" fill="#2d3345" stroke="#141824" stroke-width="1.5"/>
+              <!-- Õlad -->
+              <path id="dm-shoulders-f1" class="dm-part" d="M62,52 C52,53 46,62 47,74 L58,72 L64,56 Z" fill="#4b5563" stroke="#141824" stroke-width="1.2"/>
+              <path id="dm-shoulders-f2" class="dm-part" d="M118,52 C128,53 134,62 133,74 L122,72 L116,56 Z" fill="#4b5563" stroke="#141824" stroke-width="1.2"/>
+              <!-- Rind -->
+              <path id="dm-chest-1" class="dm-part" d="M64,55 L89,55 L89,82 C76,84 64,79 62,72 Z" fill="#4b5563" stroke="#141824" stroke-width="1.2"/>
+              <path id="dm-chest-2" class="dm-part" d="M116,55 L91,55 L91,82 C104,84 116,79 118,72 Z" fill="#4b5563" stroke="#141824" stroke-width="1.2"/>
+              <!-- Kõht -->
+              <path id="dm-core" class="dm-part" d="M66,80 L114,80 L108,136 L72,136 Z" fill="#4b5563" stroke="#141824" stroke-width="1.2"/>
+              <!-- Biitseps + Küünarvars -->
+              <path id="dm-biceps-1" class="dm-part" d="M47,74 L58,72 L56,106 L43,104 Z" fill="#4b5563" stroke="#141824" stroke-width="1.2"/>
+              <path id="dm-biceps-2" class="dm-part" d="M133,74 L122,72 L124,106 L137,104 Z" fill="#4b5563" stroke="#141824" stroke-width="1.2"/>
+              <path d="M43,105 L56,107 L48,144 L36,142 Z" fill="#4b5563" stroke="#141824" stroke-width="1.2"/>
+              <path d="M137,105 L124,107 L132,144 L144,142 Z" fill="#4b5563" stroke="#141824" stroke-width="1.2"/>
+              <path d="M36,143 L47,145 L44,162 L38,162 L34,155 Z" fill="#2d3345"/>
+              <path d="M144,143 L133,145 L136,162 L142,162 L146,155 Z" fill="#2d3345"/>
+              <path d="M72,136 L108,136 L112,152 L90,162 L68,152 Z" fill="#2d3345"/>
+              <!-- Reied -->
+              <path id="dm-quads-1" class="dm-part" d="M68,152 L89,162 L86,214 L67,214 C64,190 64,170 68,152 Z" fill="#4b5563" stroke="#141824" stroke-width="1.2"/>
+              <path id="dm-quads-2" class="dm-part" d="M112,152 L91,162 L94,214 L113,214 C116,190 116,170 112,152 Z" fill="#4b5563" stroke="#141824" stroke-width="1.2"/>
+              <!-- Sääred -->
+              <path d="M68,226 L86,226 L83,276 L71,276 Z" fill="#4b5563"/>
+              <path d="M112,226 L94,226 L97,276 L109,276 Z" fill="#4b5563"/>
             </svg>
 
             <!-- TAGAKÜLG -->
-            <svg width="105" height="200" viewBox="0 0 120 220">
-              <circle cx="60" cy="20" r="12" fill="#2d3345" />
-              <polygon id="dm-back" class="dm-part" points="40,42 60,35 80,42 74,90 46,90" fill="#374151" />
-              <circle id="dm-shoulders-b1" class="dm-part" cx="35" cy="52" r="8" fill="#374151" />
-              <circle id="dm-shoulders-b2" class="dm-part" cx="85" cy="52" r="8" fill="#374151" />
-              <rect id="dm-triceps-1" class="dm-part" x="24" y="62" width="10" height="26" rx="4" fill="#374151" />
-              <rect id="dm-triceps-2" class="dm-part" x="86" y="62" width="10" height="26" rx="4" fill="#374151" />
-              <circle id="dm-glutes-1" class="dm-part" cx="51" cy="116" r="11" fill="#374151" />
-              <circle id="dm-glutes-2" class="dm-part" cx="69" cy="116" r="11" fill="#374151" />
-              <rect id="dm-ham-1" class="dm-part" x="43" y="129" width="14" height="35" rx="5" fill="#374151" />
-              <rect id="dm-ham-2" class="dm-part" x="63" y="129" width="14" height="35" rx="5" fill="#374151" />
+            <svg width="120" height="210" viewBox="0 0 180 300">
+              <path d="M77,20 C77,10 103,10 103,20 L101,34 C101,40 79,40 79,34 Z" fill="#2d3345" stroke="#141824" stroke-width="1.5"/>
+              <path d="M81,38 L99,38 L103,48 L77,48 Z" fill="#2d3345" stroke="#141824" stroke-width="1.5"/>
+              <!-- Õlad -->
+              <path id="dm-shoulders-b1" class="dm-part" d="M62,52 C52,53 46,62 47,74 L58,72 L64,56 Z" fill="#4b5563" stroke="#141824" stroke-width="1.2"/>
+              <path id="dm-shoulders-b2" class="dm-part" d="M118,52 C128,53 134,62 133,74 L122,72 L116,56 Z" fill="#4b5563" stroke="#141824" stroke-width="1.2"/>
+              <!-- Selg -->
+              <path id="dm-back" class="dm-part" d="M64,52 L81,44 L99,44 L116,52 L114,86 L90,134 L66,86 Z" fill="#4b5563" stroke="#141824" stroke-width="1.2"/>
+              <!-- Triitseps + Küünarvars -->
+              <path id="dm-triceps-1" class="dm-part" d="M47,74 L58,72 L56,106 L43,104 Z" fill="#4b5563" stroke="#141824" stroke-width="1.2"/>
+              <path id="dm-triceps-2" class="dm-part" d="M133,74 L122,72 L124,106 L137,104 Z" fill="#4b5563" stroke="#141824" stroke-width="1.2"/>
+              <path d="M43,105 L56,107 L48,144 L36,142 Z" fill="#4b5563"/>
+              <path d="M137,105 L124,107 L132,144 L144,142 Z" fill="#4b5563"/>
+              <path d="M36,143 L47,145 L44,162 L38,162 L34,155 Z" fill="#2d3345"/>
+              <path d="M144,143 L133,145 L136,162 L142,162 L146,155 Z" fill="#2d3345"/>
+              <!-- Tuhar -->
+              <path id="dm-glutes-1" class="dm-part" d="M70,134 L90,134 L90,164 C78,166 68,160 68,150 Z" fill="#4b5563" stroke="#141824" stroke-width="1.2"/>
+              <path id="dm-glutes-2" class="dm-part" d="M110,134 L90,134 L90,164 C102,166 112,160 112,150 Z" fill="#4b5563" stroke="#141824" stroke-width="1.2"/>
+              <!-- Reie tagaosa -->
+              <path id="dm-ham-1" class="dm-part" d="M68,160 L89,164 L86,216 L67,216 Z" fill="#4b5563" stroke="#141824" stroke-width="1.2"/>
+              <path id="dm-ham-2" class="dm-part" d="M112,160 L91,164 L94,216 L113,216 Z" fill="#4b5563" stroke="#141824" stroke-width="1.2"/>
+              <!-- Sääred -->
+              <path d="M68,222 L86,222 L83,276 L71,276 Z" fill="#4b5563"/>
+              <path d="M112,222 L94,222 L97,276 L109,276 Z" fill="#4b5563"/>
             </svg>
           </div>
 
