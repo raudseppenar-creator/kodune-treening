@@ -469,6 +469,48 @@
         legs: 'Lisaharjutus 2. päeval: Goblet kükk hantliga (3×12) + Puusatõsted kangiga (3×15).'
       };
 
+           const day1 = [
+        'Hantlitega surumine lamades (' + s.sets + ')',
+        'Rinnalt surumine põrandal kangiga (' + s.sets + ')',
+        'Hantlitega surumine üles (' + s.sets + ')',
+        'Hantlite tõsted külgedele (3 × 12–15)',
+        'Prantsuse surumine EZ-kangiga (' + s.sets + ')'
+      ];
+      const day2 = [
+        'Eeskükk sirge kangiga (' + s.sets + ')',
+        'Rumeenia jõutõmme hantlitega (' + s.sets + ')',
+        'Väljaasted hantlitega (3 × 10 jalg)',
+        'Puusatõsted kangiga (3 × 12–15)',
+        'Plank (3 × 45–60s) + Vene pöörded (3 × 20)'
+      ];
+      const day3 = [
+        'Jõutõmme sirge kangiga (' + s.sets + ')',
+        'Kangi tõmbed ettekallutatult (' + s.sets + ')',
+        'Ühe käega tõmme hantliga (' + s.sets + ')',
+        'Lendamine ettekallutatult (3 × 12–15)',
+        'Biitsepsi kõverdused EZ-kangiga (' + s.sets + ')'
+      ];
+
+      if (focus === 'chest') {
+        day1.push('⭐ Kätekõverdused jalad kõrgemal (3 × 10–15)');
+        day3.push('⭐ Hantlitega lendamine lamades (3 × 12)');
+      } else if (focus === 'arms') {
+        day1.push('⭐ Triitsepsi sirutus üle pea hantliga (3 × 12)');
+        day3.push('⭐ Haamerkõverdused hantlitega (3 × 12)');
+      } else if (focus === 'back') {
+        day1.push('⭐ Õlakehitused hantlitega (3 × 15)');
+        day3.push('⭐ Kahe hantliga tõmbed ettekallutatult (3 × 12)');
+      } else if (focus === 'legs') {
+        day2.push('⭐ Goblet kükk hantliga (3 × 12)');
+      }
+
+      const renderDay = (title, color, items) => `
+        <div class="card" style="padding:14px;">
+          <strong style="color:${color}; display:block; margin-bottom:8px;">${title}</strong>
+          ${items.map(item => `<label style="display:block; margin-bottom:6px; cursor:pointer;"><input type="checkbox" style="margin-right:6px;">${item}</label>`).join('')}
+        </div>
+      `;
+
       document.getElementById('smart-plan-output').innerHTML = `
         <div class="card" style="border-color:#10b981; background:#141b26; margin-bottom:14px;">
           <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; margin-bottom:10px;">
@@ -484,6 +526,12 @@
           <div style="background:#0d1017; padding:10px; border-radius:10px; font-size:12px; color:#fbbf24;">
             ⭐ <strong>Fookuse soovitus:</strong> ${extraFocus[focus]}
           </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:14px; font-size:12px;">
+          ${renderDay('1. PÄEV: Ülakeha (Surumine)', '#60a5fa', day1)}
+          ${renderDay('2. PÄEV: Alakeha & Kõht', '#fbbf24', day2)}
+          ${renderDay('3. PÄEV: Ülakeha (Tõmbamine)', '#f87171', day3)}
         </div>
       `;
     }
