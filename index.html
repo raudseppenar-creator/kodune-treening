@@ -469,45 +469,43 @@
         legs: 'Lisaharjutus 2. päeval: Goblet kükk hantliga (3×12) + Puusatõsted kangiga (3×15).'
       };
 
-           const day1 = [
-        'Hantlitega surumine lamades (' + s.sets + ')',
-        'Rinnalt surumine põrandal kangiga (' + s.sets + ')',
-        'Hantlitega surumine üles (' + s.sets + ')',
-        'Hantlite tõsted külgedele (3 × 12–15)',
-        'Prantsuse surumine EZ-kangiga (' + s.sets + ')'
-      ];
-      const day2 = [
-        'Eeskükk sirge kangiga (' + s.sets + ')',
-        'Rumeenia jõutõmme hantlitega (' + s.sets + ')',
-        'Väljaasted hantlitega (3 × 10 jalg)',
-        'Puusatõsted kangiga (3 × 12–15)',
-        'Plank (3 × 45–60s) + Vene pöörded (3 × 20)'
-      ];
-      const day3 = [
-        'Jõutõmme sirge kangiga (' + s.sets + ')',
-        'Kangi tõmbed ettekallutatult (' + s.sets + ')',
-        'Ühe käega tõmme hantliga (' + s.sets + ')',
-        'Lendamine ettekallutatult (3 × 12–15)',
-        'Biitsepsi kõverdused EZ-kangiga (' + s.sets + ')'
+                const pick = (muscle, count) => {
+        const pool = window.ALL_EXERCISES.filter(x => x.muscle === muscle);
+        const shuffled = [...pool].sort(() => Math.random() - 0.5);
+        return shuffled.slice(0, count);
+      };
+
+      const day1 = [
+        ...pick('chest', focus === 'chest' ? 3 : 2),
+        ...pick('shoulders', 2),
+        ...pick('triceps', focus === 'arms' ? 2 : 1)
       ];
 
-      if (focus === 'chest') {
-        day1.push('⭐ Kätekõverdused jalad kõrgemal (3 × 10–15)');
-        day3.push('⭐ Hantlitega lendamine lamades (3 × 12)');
-      } else if (focus === 'arms') {
-        day1.push('⭐ Triitsepsi sirutus üle pea hantliga (3 × 12)');
-        day3.push('⭐ Haamerkõverdused hantlitega (3 × 12)');
-      } else if (focus === 'back') {
-        day1.push('⭐ Õlakehitused hantlitega (3 × 15)');
-        day3.push('⭐ Kahe hantliga tõmbed ettekallutatult (3 × 12)');
-      } else if (focus === 'legs') {
-        day2.push('⭐ Goblet kükk hantliga (3 × 12)');
-      }
+      const day2 = [
+        ...pick('legs', focus === 'legs' ? 4 : 3),
+        ...pick('core', 2)
+      ];
+
+      const day3 = [
+        ...pick('back', focus === 'back' ? 4 : 3),
+        ...pick('biceps', focus === 'arms' ? 3 : 2)
+      ];
 
       const renderDay = (title, color, items) => `
         <div class="card" style="padding:14px;">
           <strong style="color:${color}; display:block; margin-bottom:8px;">${title}</strong>
-          ${items.map(item => `<label style="display:block; margin-bottom:6px; cursor:pointer;"><input type="checkbox" style="margin-right:6px;">${item}</label>`).join('')}
+          ${items.map(ex => {
+            const globalIdx = window.ALL_EXERCISES.indexOf(ex);
+            return `
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:7px; padding-bottom:5px; border-bottom:1px solid #1e2334;">
+                <label style="display:flex; align-items:center; gap:6px; cursor:pointer; font-size:12px;">
+                  <input type="checkbox">
+                  <span>${ex.name} <span style="color:#9ca3af;">(${s.sets})</span></span>
+                </label>
+                <button class="btn" onclick="openModalById(${globalIdx})" style="padding:2px 7px; font-size:10px;">Pildid</button>
+              </div>
+            `;
+          }).join('')}
         </div>
       `;
 
@@ -518,22 +516,42 @@
               <span class="tag tag-blue">KMI: ${bmi}</span>
               <span class="tag tag-red" style="margin-left:4px;">Valguvajadus: ~${protein} g/päevas</span>
             </div>
-            <span style="font-size:11px; color:#34d399;">✓ Andmed salvestatud (${stats.date})</span>
+            <span style="font-size:11px; color:#34d399;">✓ Valitud ${window.ALL_EXERCISES.length} harjutuse seast (${stats.date})</span>
           </div>
           <h3 style="font-size:15px; color:#fff; margin-bottom:4px;">Soovituslik režiim: ${s.title}</h3>
           <p style="font-size:12px; color:#d4d4d8; margin-bottom:6px;"><strong>Maht:</strong> ${s.sets} &nbsp;|&nbsp; <strong>Puhkus seeriate vahel:</strong> ${s.rest}</p>
           <p style="font-size:12px; color:#9ca3af; margin-bottom:8px;">${s.desc}</p>
           <div style="background:#0d1017; padding:10px; border-radius:10px; font-size:12px; color:#fbbf24;">
-            ⭐ <strong>Fookuse soovitus:</strong> ${extraFocus[focus]}
+            ⭐ <strong>Fookuse soovitus:</strong> ${extraFocus[focus]} (Vajuta uuesti kuldsele nupule, et loosida uus harjutuste kombinatsioon!)
           </div>
         </div>
 
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:14px; font-size:12px;">
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(290px, 1fr)); gap:14px; font-size:12px;">
           ${renderDay('1. PÄEV: Ülakeha (Surumine)', '#60a5fa', day1)}
           ${renderDay('2. PÄEV: Alakeha & Kõht', '#fbbf24', day2)}
           ${renderDay('3. PÄEV: Ülakeha (Tõmbamine)', '#f87171', day3)}
         </div>
       `;
+    }
+
+    function openModalById(idx) {
+      const ex = window.ALL_EXERCISES[idx];
+      if (!ex) return;
+      document.getElementById('m-muscle-tag').textContent = ex.muscleLabel;
+      document.getElementById('m-equip-tag').textContent = ex.equipLabel;
+      document.getElementById('m-title').textContent = ex.name;
+      document.getElementById('m-en').textContent = ex.en;
+      document.getElementById('m-img1').src = ex.img1;
+      document.getElementById('m-img2').src = ex.img2;
+      document.getElementById('m-primary-text').textContent = ex.primaryText;
+      document.getElementById('m-sec-text').textContent = ex.secText || 'Puudub';
+      document.getElementById('m-sets-text').textContent = ex.sets;
+      document.getElementById('m-steps').innerHTML = ex.steps.map((st, i) => `<div class="step-item"><div class="step-num">${i + 1}</div><div>${st}</div></div>`).join('');
+      document.getElementById('m-yt-link').href = 'https://www.youtube' + '.com/results?search_query=' + encodeURIComponent(ex.en + ' exercise animation');
+      document.querySelectorAll('.dm-part').forEach(el => el.setAttribute('fill', '#4b5563'));
+      (ex.secIds || []).forEach(sid => { const el = document.getElementById(sid); if (el) el.setAttribute('fill', '#f59e0b'); });
+      (ex.primaryIds || []).forEach(sid => { const el = document.getElementById(sid); if (el) el.setAttribute('fill', '#ef4444'); });
+      document.getElementById('detail-modal').classList.add('open');
     }
 
     (function loadSavedStats() {
