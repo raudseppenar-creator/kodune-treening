@@ -475,20 +475,20 @@
         return shuffled.slice(0, count);
       };
 
-      const day1 = [
-        ...pick('chest', focus === 'chest' ? 3 : 2),
-        ...pick('shoulders', 2),
-        ...pick('triceps', focus === 'arms' ? 2 : 1)
+            const day1 = [
+        ...pick('chest', 3),
+        ...pick('triceps', focus === 'arms' ? 3 : 2)
       ];
 
       const day2 = [
-        ...pick('legs', focus === 'legs' ? 4 : 3),
-        ...pick('core', 2)
+        ...pick('back', focus === 'back' ? 4 : 3),
+        ...pick('biceps', focus === 'arms' ? 3 : 2)
       ];
 
       const day3 = [
-        ...pick('back', focus === 'back' ? 4 : 3),
-        ...pick('biceps', focus === 'arms' ? 3 : 2)
+        ...pick('shoulders', 3),
+        ...pick('chest', 1),
+        ...pick('core', 2)
       ];
 
       const renderDay = (title, color, items) => `
@@ -526,10 +526,10 @@
           </div>
         </div>
 
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(290px, 1fr)); gap:14px; font-size:12px;">
-          ${renderDay('1. PÄEV: Ülakeha (Surumine)', '#60a5fa', day1)}
-          ${renderDay('2. PÄEV: Alakeha & Kõht', '#fbbf24', day2)}
-          ${renderDay('3. PÄEV: Ülakeha (Tõmbamine)', '#f87171', day3)}
+                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(290px, 1fr)); gap:14px; font-size:12px;">
+          ${renderDay('1. PÄEV: Rind & Triitseps', '#60a5fa', day1)}
+          ${renderDay('2. PÄEV: Selg & Biitseps', '#fbbf24', day2)}
+          ${renderDay('3. PÄEV: Õlad, Ülarind & Kõht', '#f87171', day3)}
         </div>
       `;
     }
