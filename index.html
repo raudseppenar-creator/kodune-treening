@@ -3,188 +3,419 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kodune Jõusaal – 108 kg Komplekt</title>
- <script src="https://tailwindcss.com"></script>
+  <title>Lihaste Teejuht – 108 kg Komplekt</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #0d1017; color: #f4f4f5; font-family: system-ui, -apple-system, sans-serif; line-height: 1.5; }
+    header { background: #141824; border-bottom: 1px solid #262b3d; padding: 14px 20px; position: sticky; top: 0; z-index: 30; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; color: #fff; }
+    .brand span { background: #2563eb; color: #fff; font-size: 11px; padding: 2px 8px; border-radius: 6px; }
+    .btn { background: #1e2334; color: #e4e4e7; border: 1px solid #2e354d; padding: 8px 14px; border-radius: 10px; font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.2s; }
+    .btn:hover { border-color: #3b82f6; color: #fff; }
+    .btn.active { background: #2563eb; color: #fff; border-color: #2563eb; }
+    .btn-gold { background: #f59e0b; color: #09090b; border-color: #f59e0b; font-weight: 700; }
+    .top-panel { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; margin-top: 20px; }
+    @media (max-width: 850px) { .top-panel { grid-template-columns: 1fr; } }
+    .card { background: #141824; border: 1px solid #262b3d; border-radius: 16px; padding: 20px; }
+    .body-wrap { display: flex; justify-content: space-around; align-items: center; gap: 10px; margin-top: 10px; }
+    .muscle { fill: #4b5563; stroke: #141824; stroke-width: 1.5; cursor: pointer; transition: fill 0.2s; }
+    .muscle:hover { fill: #60a5fa; }
+    .muscle.selected { fill: #3b82f6; }
+    .filter-group { margin-bottom: 16px; }
+    .filter-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: #9ca3af; margin-bottom: 8px; display: block; font-weight: 700; }
+    .filter-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .ex-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; margin-top: 20px; }
+    .ex-card { background: #141824; border: 1px solid #262b3d; border-radius: 16px; overflow: hidden; cursor: pointer; transition: 0.2s; display: flex; flex-direction: column; }
+    .ex-card:hover { border-color: #3b82f6; transform: translateY(-2px); }
+    .ex-imgs { display: grid; grid-template-columns: 1fr 1fr; background: #fff; padding: 8px; gap: 6px; height: 150px; }
+    .ex-imgs img { width: 100%; height: 134px; object-fit: contain; }
+    .ex-body { padding: 14px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .tag { font-size: 11px; padding: 3px 8px; border-radius: 6px; font-weight: 700; display: inline-block; }
+    .tag-blue { background: rgba(59,130,246,0.2); color: #60a5fa; }
+    .tag-red { background: rgba(239,68,68,0.2); color: #f87171; }
+    .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 50; display: none; align-items: center; justify-content: center; padding: 16px; }
+    .modal-bg.open { display: flex; }
+    .modal { background: #141824; border: 1px solid #2e354d; border-radius: 20px; max-width: 900px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 24px; }
+    .modal-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 20px; margin-top: 16px; }
+    @media (max-width: 768px) { .modal-grid { grid-template-columns: 1fr; } }
+    .step-item { display: flex; gap: 10px; background: #1a1f2e; padding: 10px 12px; border-radius: 10px; margin-bottom: 8px; font-size: 13px; }
+    .step-num { width: 22px; height: 22px; border-radius: 50%; background: #2563eb; color: #fff; font-weight: 700; font-size: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .hidden { display: none !important; }
+    select, input { background: #0d1017; color: #fff; border: 1px solid #2e354d; padding: 7px 10px; border-radius: 8px; font-size: 13px; }
+  </style>
 </head>
-<body class="bg-[#0b0d12] text-zinc-100 min-h-screen font-sans">
-
-  <!-- PÄIS -->
-  <header class="border-b border-zinc-800 bg-[#11141d] sticky top-0 z-30">
-    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-4">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400 font-bold text-lg">
-          🏋️
-        </div>
-        <div>
-          <h1 class="text-lg font-bold text-white flex items-center gap-2">
-            KODUNE JÕUSAAL
-            <span class="text-xs px-2 py-0.5 rounded bg-amber-500/20 text-amber-400 border border-amber-500/30">108 KG</span>
-          </h1>
-          <p class="text-xs text-zinc-400">Hantlid, Sirge kang (160cm) ja EZ-kang (120cm)</p>
-        </div>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        💪 LIHASTE VIKI <span>108 KG KOMPLEKT</span>
       </div>
-
-      <button onclick="toggleCalculator()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-xs cursor-pointer">
-        ⚖️ Ketaste kalkulaator
-      </button>
+      <div style="display:flex; gap:8px;">
+        <button class="btn" onclick="resetFilters()">Näita kõiki harjutusi</button>
+        <button class="btn btn-gold" onclick="toggleCalc()">⚖️ Ketaste kalkulaator</button>
+      </div>
     </div>
   </header>
 
   <!-- KETASTE KALKULAATOR -->
-  <section id="calculator-panel" class="hidden border-b border-zinc-800 bg-[#141824]">
-    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-4">
+  <div id="calc-box" class="hidden" style="background:#181d2c; border-bottom:1px solid #262b3d; padding:14px 20px;">
+    <div class="container" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
       <div>
-        <h2 class="text-sm font-bold text-amber-400">108 kg komplekti ketaste kalkulaator</h2>
-        <p class="text-xs text-zinc-400">Kettad: 2×15kg, 2×10kg, 4×5kg, 4×2.5kg, 4×1.25kg</p>
+        <strong style="color:#fbbf24; font-size:13px;">108 kg komplekti ketaste jaotus</strong>
+        <div style="font-size:11px; color:#9ca3af;">Kettad: 2×15kg, 2×10kg, 4×5kg, 4×2.5kg, 4×1.25kg</div>
       </div>
-      <div class="flex flex-wrap items-center gap-3">
-        <select id="bar-select" onchange="calculatePlates()" class="bg-zinc-900 border border-zinc-700 rounded-xl px-3 py-2 text-xs text-white">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+        <select id="bar-w" onchange="calcPlates()">
           <option value="10">Sirge kang (10 kg)</option>
           <option value="7.5">EZ-kang (~7.5 kg)</option>
           <option value="2">Üks hantel (2 kg)</option>
         </select>
-        <div class="flex items-center gap-2 bg-zinc-900 border border-zinc-700 rounded-xl px-3 py-1.5">
-          <span class="text-xs text-zinc-400">Kaal:</span>
-          <input type="number" id="target-weight" value="30" step="2.5" min="2" max="108" oninput="calculatePlates()" class="w-14 bg-transparent text-white font-bold text-sm text-right" />
-          <span class="text-xs text-zinc-400">kg</span>
+        <span style="font-size:12px; color:#9ca3af;">Kaal (kg):</span>
+        <input type="number" id="target-w" value="30" step="2.5" min="2" max="108" oninput="calcPlates()" style="width:70px; font-weight:700;" />
+      </div>
+      <div id="calc-res" style="font-size:12px;"></div>
+    </div>
+  </div>
+
+  <main class="container" style="padding:0 20px 40px;">
+    <!-- ÜLEMINE PANEEL: KEHAKAART + FILTRID -->
+    <div class="top-panel">
+      <!-- KLIKKITAV KEHAKAART -->
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <strong style="font-size:14px;">Kliki keha peal lihasgrupil</strong>
+          <span id="selected-muscle-badge" class="tag tag-blue">Kõik lihased</span>
+        </div>
+        <div class="body-wrap">
+          <!-- ESIKÜLG -->
+          <div style="text-align:center;">
+            <div style="font-size:10px; color:#9ca3af; margin-bottom:4px;">ESIKÜLG</div>
+            <svg width="130" height="240" viewBox="0 0 120 220">
+              <circle cx="60" cy="20" r="12" fill="#2d3345" />
+              <rect x="54" y="32" width="12" height="8" fill="#2d3345" />
+              <!-- Õlad -->
+              <circle class="muscle" data-m="shoulders" onclick="selectMuscle('shoulders')" cx="35" cy="52" r="9" />
+              <circle class="muscle" data-m="shoulders" onclick="selectMuscle('shoulders')" cx="85" cy="52" r="9" />
+              <!-- Rind -->
+              <path class="muscle" data-m="chest" onclick="selectMuscle('chest')" d="M42,46 L59,46 L59,68 L41,65 Z" />
+              <path class="muscle" data-m="chest" onclick="selectMuscle('chest')" d="M61,46 L78,46 L79,65 L61,68 Z" />
+              <!-- Kõht -->
+              <rect class="muscle" data-m="core" onclick="selectMuscle('core')" x="46" y="70" width="28" height="38" rx="4" />
+              <!-- Biitseps -->
+              <rect class="muscle" data-m="arms" onclick="selectMuscle('arms')" x="24" y="62" width="10" height="26" rx="4" />
+              <rect class="muscle" data-m="arms" onclick="selectMuscle('arms')" x="86" y="62" width="10" height="26" rx="4" />
+              <!-- Reie esiosa -->
+              <path class="muscle" data-m="legs" onclick="selectMuscle('legs')" d="M42,112 L58,112 L56,164 L44,164 Z" />
+              <path class="muscle" data-m="legs" onclick="selectMuscle('legs')" d="M62,112 L78,112 L76,164 L64,164 Z" />
+              <!-- Sääred -->
+              <rect class="muscle" data-m="legs" onclick="selectMuscle('legs')" x="45" y="168" width="10" height="44" rx="4" />
+              <rect class="muscle" data-m="legs" onclick="selectMuscle('legs')" x="65" y="168" width="10" height="44" rx="4" />
+            </svg>
+          </div>
+
+          <!-- TAGAKÜLG -->
+          <div style="text-align:center;">
+            <div style="font-size:10px; color:#9ca3af; margin-bottom:4px;">TAGASI</div>
+            <svg width="130" height="240" viewBox="0 0 120 220">
+              <circle cx="60" cy="20" r="12" fill="#2d3345" />
+              <!-- Ülaselg ja lailihas -->
+              <polygon class="muscle" data-m="back" onclick="selectMuscle('back')" points="40,42 60,35 80,42 74,90 46,90" />
+              <!-- Õla tagaosa -->
+              <circle class="muscle" data-m="shoulders" onclick="selectMuscle('shoulders')" cx="35" cy="52" r="8" />
+              <circle class="muscle" data-m="shoulders" onclick="selectMuscle('shoulders')" cx="85" cy="52" r="8" />
+              <!-- Triitseps -->
+              <rect class="muscle" data-m="arms" onclick="selectMuscle('arms')" x="24" y="62" width="10" height="26" rx="4" />
+              <rect class="muscle" data-m="arms" onclick="selectMuscle('arms')" x="86" y="62" width="10" height="26" rx="4" />
+              <!-- Tuhar ja reie tagaosa -->
+              <circle class="muscle" data-m="legs" onclick="selectMuscle('legs')" cx="51" cy="116" r="11" />
+              <circle class="muscle" data-m="legs" onclick="selectMuscle('legs')" cx="69" cy="116" r="11" />
+              <rect class="muscle" data-m="legs" onclick="selectMuscle('legs')" x="43" y="129" width="14" height="35" rx="5" />
+              <rect class="muscle" data-m="legs" onclick="selectMuscle('legs')" x="63" y="129" width="14" height="35" rx="5" />
+              <rect class="muscle" data-m="legs" onclick="selectMuscle('legs')" x="44" y="168" width="11" height="44" rx="5" />
+              <rect class="muscle" data-m="legs" onclick="selectMuscle('legs')" x="65" y="168" width="11" height="44" rx="5" />
+            </svg>
+          </div>
         </div>
       </div>
-      <div id="plates-result" class="text-xs"></div>
-    </div>
-  </section>
 
-  <!-- PÕHISISU -->
-  <main class="max-w-6xl mx-auto px-4 py-6">
-    <!-- FILTRID -->
-    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-      <div class="flex flex-wrap gap-2">
-        <button onclick="setEquipment('all')" data-eq="all" class="eq-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-500 text-zinc-950 cursor-pointer">Kõik vahendid</button>
-        <button onclick="setEquipment('dumbbell')" data-eq="dumbbell" class="eq-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-zinc-900 text-zinc-300 border border-zinc-800 cursor-pointer">Hantlid</button>
-        <button onclick="setEquipment('barbell')" data-eq="barbell" class="eq-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-zinc-900 text-zinc-300 border border-zinc-800 cursor-pointer">Sirge kang</button>
-        <button onclick="setEquipment('ezbar')" data-eq="ezbar" class="eq-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-zinc-900 text-zinc-300 border border-zinc-800 cursor-pointer">EZ-kang</button>
+      <!-- FILTRITE PANEEL -->
+      <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+        <div>
+          <div class="filter-group">
+            <span class="filter-label">1. Filtreeri oma varustuse järgi</span>
+            <div class="filter-row">
+              <button class="btn eq-btn active" data-eq="all" onclick="selectEquip('all')">Kõik vahendid</button>
+              <button class="btn eq-btn" data-eq="dumbbell" onclick="selectEquip('dumbbell')">Hantlid</button>
+              <button class="btn eq-btn" data-eq="barbell" onclick="selectEquip('barbell')">Sirge kang</button>
+              <button class="btn eq-btn" data-eq="ezbar" onclick="selectEquip('ezbar')">EZ-kang</button>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <span class="filter-label">2. Või vali lihasgrupp nimekirjast</span>
+            <div class="filter-row">
+              <button class="btn m-btn active" data-m="all" onclick="selectMuscle('all')">Kõik</button>
+              <button class="btn m-btn" data-m="chest" onclick="selectMuscle('chest')">Rindkere</button>
+              <button class="btn m-btn" data-m="back" onclick="selectMuscle('back')">Selg</button>
+              <button class="btn m-btn" data-m="shoulders" onclick="selectMuscle('shoulders')">Õlad</button>
+              <button class="btn m-btn" data-m="legs" onclick="selectMuscle('legs')">Jalad & Tuhar</button>
+              <button class="btn m-btn" data-m="arms" onclick="selectMuscle('arms')">Käed (Biitseps/Triitseps)</button>
+            </div>
+          </div>
+        </div>
+
+        <div style="background:#0d1017; padding:12px; border-radius:12px; border:1px solid #262b3d; font-size:12px; color:#9ca3af;">
+          💡 <strong style="color:#fff;">Nipp:</strong> Kliki ükskõik millisel harjutuse kaardil allpool, et näha detailset tehnikajuhendit, treenitavaid lihaseid (punane = peamine, kollane = teisejärguline) ja videot!
+        </div>
       </div>
-
-      <div class="flex flex-wrap gap-1.5">
-        <button onclick="setMuscle('all')" data-m="all" class="m-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-red-500/20 text-red-400 border border-red-500/40 cursor-pointer">Kõik lihased</button>
-        <button onclick="setMuscle('chest')" data-m="chest" class="m-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-900 text-zinc-400 cursor-pointer">Rind</button>
-        <button onclick="setMuscle('back')" data-m="back" class="m-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-900 text-zinc-400 cursor-pointer">Selg</button>
-        <button onclick="setMuscle('shoulders')" data-m="shoulders" class="m-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-900 text-zinc-400 cursor-pointer">Õlad</button>
-        <button onclick="setMuscle('legs')" data-m="legs" class="m-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-900 text-zinc-400 cursor-pointer">Jalad</button>
-        <button onclick="setMuscle('arms')" data-m="arms" class="m-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-900 text-zinc-400 cursor-pointer">Käed</button>
-      </div>
     </div>
 
-    <!-- HARJUTUSTE RUUDUSTIK (Kahe pildiga kaardid nagu sinu näidisel) -->
-    <div id="exercise-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    <!-- HARJUTUSTE LOEND -->
+    <div style="margin-top:24px; display:flex; align-items:center; justify-content:space-between;">
+      <h2 id="list-heading" style="font-size:18px; font-weight:800;">Kõik harjutused</h2>
+      <span id="ex-count" style="font-size:12px; color:#9ca3af;"></span>
+    </div>
+    <div id="ex-grid" class="ex-grid"></div>
   </main>
+
+  <!-- DETAILVAATE AKEN (Nagu sinu 1. pildil) -->
+  <div id="detail-modal" class="modal-bg" onclick="if(event.target===this) closeModal()">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px;">
+        <div>
+          <div style="display:flex; gap:6px; margin-bottom:6px;">
+            <span id="m-muscle-tag" class="tag tag-red">Rindkere</span>
+            <span id="m-equip-tag" class="tag tag-blue">Hantlid</span>
+          </div>
+          <h2 id="m-title" style="font-size:22px; font-weight:800; color:#fff;">Harjutuse nimi</h2>
+          <p id="m-en" style="font-size:12px; color:#9ca3af;">English Name</p>
+        </div>
+        <button class="btn" onclick="closeModal()" style="font-size:14px;">✕ Sulge</button>
+      </div>
+
+      <div class="modal-grid">
+        <!-- VASAK: Pildid ja sammud -->
+        <div>
+          <div class="ex-imgs" style="height:200px; border-radius:12px; margin-bottom:14px;">
+            <img id="m-img1" src="" alt="Algus" style="height:184px;" />
+            <img id="m-img2" src="" alt="Lõpp" style="height:184px;" />
+          </div>
+          <h3 style="font-size:14px; font-weight:700; margin-bottom:8px;">Kuidas sooritada (samm-sammult):</h3>
+          <div id="m-steps"></div>
+          <a id="m-yt-link" href="#" target="_blank" rel="noopener noreferrer" style="display:block; text-align:center; background:#dc2626; color:#fff; text-decoration:none; padding:12px; border-radius:12px; font-weight:700; font-size:13px; margin-top:12px;">
+            ▶ Vaata liikumisvideot (YouTube)
+          </a>
+        </div>
+
+        <!-- PAREM: Lihased töötasid -->
+        <div style="background:#0d1017; border:1px solid #262b3d; border-radius:14px; padding:16px;">
+          <div style="font-size:13px; font-weight:700; margin-bottom:4px;">Lihased töötasid</div>
+          <div style="font-size:11px; color:#9ca3af; margin-bottom:12px;">
+            <span style="color:#ef4444;">●</span> Punane = peamine &nbsp;|&nbsp; <span style="color:#f59e0b;">●</span> Kollane = teisejärguline
+          </div>
+
+          <div style="display:flex; justify-content:space-around; align-items:center;">
+            <!-- ESIKÜLG -->
+            <svg width="105" height="200" viewBox="0 0 120 220">
+              <circle cx="60" cy="20" r="12" fill="#2d3345" />
+              <circle id="dm-shoulders-f1" class="dm-part" cx="35" cy="52" r="9" fill="#374151" />
+              <circle id="dm-shoulders-f2" class="dm-part" cx="85" cy="52" r="9" fill="#374151" />
+              <path id="dm-chest-1" class="dm-part" d="M42,46 L59,46 L59,68 L41,65 Z" fill="#374151" />
+              <path id="dm-chest-2" class="dm-part" d="M61,46 L78,46 L79,65 L61,68 Z" fill="#374151" />
+              <rect id="dm-core" class="dm-part" x="46" y="70" width="28" height="38" rx="4" fill="#374151" />
+              <rect id="dm-biceps-1" class="dm-part" x="24" y="62" width="10" height="26" rx="4" fill="#374151" />
+              <rect id="dm-biceps-2" class="dm-part" x="86" y="62" width="10" height="26" rx="4" fill="#374151" />
+              <path id="dm-quads-1" class="dm-part" d="M42,112 L58,112 L56,164 L44,164 Z" fill="#374151" />
+              <path id="dm-quads-2" class="dm-part" d="M62,112 L78,112 L76,164 L64,164 Z" fill="#374151" />
+            </svg>
+
+            <!-- TAGAKÜLG -->
+            <svg width="105" height="200" viewBox="0 0 120 220">
+              <circle cx="60" cy="20" r="12" fill="#2d3345" />
+              <polygon id="dm-back" class="dm-part" points="40,42 60,35 80,42 74,90 46,90" fill="#374151" />
+              <circle id="dm-shoulders-b1" class="dm-part" cx="35" cy="52" r="8" fill="#374151" />
+              <circle id="dm-shoulders-b2" class="dm-part" cx="85" cy="52" r="8" fill="#374151" />
+              <rect id="dm-triceps-1" class="dm-part" x="24" y="62" width="10" height="26" rx="4" fill="#374151" />
+              <rect id="dm-triceps-2" class="dm-part" x="86" y="62" width="10" height="26" rx="4" fill="#374151" />
+              <circle id="dm-glutes-1" class="dm-part" cx="51" cy="116" r="11" fill="#374151" />
+              <circle id="dm-glutes-2" class="dm-part" cx="69" cy="116" r="11" fill="#374151" />
+              <rect id="dm-ham-1" class="dm-part" x="43" y="129" width="14" height="35" rx="5" fill="#374151" />
+              <rect id="dm-ham-2" class="dm-part" x="63" y="129" width="14" height="35" rx="5" fill="#374151" />
+            </svg>
+          </div>
+
+          <div style="margin-top:14px; border-top:1px solid #262b3d; padding-top:10px; font-size:12px;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+              <span style="color:#9ca3af;">Peamine sihtmärk:</span>
+              <strong id="m-primary-text" style="color:#f87171;">Rindkere</strong>
+            </div>
+            <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+              <span style="color:#9ca3af;">Teisejärguline:</span>
+              <strong id="m-sec-text" style="color:#fbbf24;">Õlad, Triitseps</strong>
+            </div>
+            <div style="display:flex; justify-content:space-between;">
+              <span style="color:#9ca3af;">Soovituslik maht:</span>
+              <strong id="m-sets-text" style="color:#60a5fa;">3 × 10–12</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
   <script>
     const IMG = 'https://raw.githubusercontent' + '.com/yuhonas/free-exercise-db/main/exercises/';
 
     const EXERCISES = [
-      { num: 1, name: 'Hantlitega surumine lamades', en: 'Dumbbell Bench Press', equip: 'dumbbell', equipLabel: 'Hantlid', muscle: 'chest', muscleLabel: 'Rind & Triitseps', sets: '3 × 10–12 kordust', img1: IMG + 'Dumbbell_Bench_Press/0.jpg', img2: IMG + 'Dumbbell_Bench_Press/1.jpg', tip: 'Hoia küünarnukke kehast ~45° nurga all ja suru hantlid rinnalihase jõul üles.' },
-      { num: 2, name: 'Hantlitega lendamine lamades', en: 'Dumbbell Flyes', equip: 'dumbbell', equipLabel: 'Hantlid', muscle: 'chest', muscleLabel: 'Rinnalihas', sets: '3 × 12–15 kordust', img1: IMG + 'Dumbbell_Flyes/0.jpg', img2: IMG + 'Dumbbell_Flyes/1.jpg', tip: 'Hoia küünarnukid kergelt kõverdatuna ja langeta käed kaares külgedele.' },
-      { num: 3, name: 'Hantlitega surumine üles', en: 'Dumbbell Shoulder Press', equip: 'dumbbell', equipLabel: 'Hantlid', muscle: 'shoulders', muscleLabel: 'Õlad & Triitseps', sets: '3 × 10–12 kordust', img1: IMG + 'Dumbbell_Shoulder_Press/0.jpg', img2: IMG + 'Dumbbell_Shoulder_Press/1.jpg', tip: 'Hoia kõhulihased pingul ja suru hantlid otse pea kohale.' },
-      { num: 4, name: 'Hantlite tõsted külgedele', en: 'Side Lateral Raise', equip: 'dumbbell', equipLabel: 'Hantlid', muscle: 'shoulders', muscleLabel: 'Õla keskosa', sets: '3 × 12–15 kordust', img1: IMG + 'Side_Lateral_Raise/0.jpg', img2: IMG + 'Side_Lateral_Raise/1.jpg', tip: 'Tõsta hantlid õlgade kõrgusele, juhtides liigutust küünarnukkidega.' },
-      { num: 5, name: 'Ühe käega tõmme hantliga', en: 'One-Arm Dumbbell Row', equip: 'dumbbell', equipLabel: 'Hantlid', muscle: 'back', muscleLabel: 'Selja lailihas', sets: '3 × 10–12 (kumbki käsi)', img1: IMG + 'One-Arm_Dumbbell_Row/0.jpg', img2: IMG + 'One-Arm_Dumbbell_Row/1.jpg', tip: 'Hoia selg täiesti sirge ja tõmba hantel puusa suunas.' },
-      { num: 6, name: 'Väljaasted hantlitega', en: 'Dumbbell Lunges', equip: 'dumbbell', equipLabel: 'Hantlid', muscle: 'legs', muscleLabel: 'Reied & Tuhar', sets: '3 × 10–12 (kumbki jalg)', img1: IMG + 'Dumbbell_Lunges/0.jpg', img2: IMG + 'Dumbbell_Lunges/1.jpg', tip: 'Astu pikk samm ette ja langeta tagumine põlv peaaegu põrandani.' },
-      { num: 7, name: 'Rumeenia jõutõmme hantlitega', en: 'Stiff-Legged Dumbbell Deadlift', equip: 'dumbbell', equipLabel: 'Hantlid', muscle: 'legs', muscleLabel: 'Reie tagaosa & Tuhar', sets: '3 × 10–12 kordust', img1: IMG + 'Stiff-Legged_Dumbbell_Deadlift/0.jpg', img2: IMG + 'Stiff-Legged_Dumbbell_Deadlift/1.jpg', tip: 'Lükka puusad taha ja libista hantlid sirge seljaga mööda reisi alla.' },
-      { num: 8, name: 'Biitsepsi kõverdused hantlitega', en: 'Dumbbell Bicep Curl', equip: 'dumbbell', equipLabel: 'Hantlid', muscle: 'arms', muscleLabel: 'Biitseps', sets: '3 × 10–12 kordust', img1: IMG + 'Dumbbell_Bicep_Curl/0.jpg', img2: IMG + 'Dumbbell_Bicep_Curl/1.jpg', tip: 'Hoia küünarnukid paigal külgede vastas ja väldi kehaga hoogu.' },
-      { num: 9, name: 'Jõutõmme sirge kangiga', en: 'Barbell Deadlift', equip: 'barbell', equipLabel: 'Sirge kang', muscle: 'back', muscleLabel: 'Selg, Tuhar & Jalad', sets: '3 × 6–8 kordust', img1: IMG + 'Barbell_Deadlift/0.jpg', img2: IMG + 'Barbell_Deadlift/1.jpg', tip: 'Hoia kang jalgade lähedal, selg sirge ja suru jalgadega läbi põranda.' },
-      { num: 10, name: 'Kangi tõmbed ettekallutatult', en: 'Bent Over Barbell Row', equip: 'barbell', equipLabel: 'Sirge kang', muscle: 'back', muscleLabel: 'Ülaselg & Lailihas', sets: '3 × 8–10 kordust', img1: IMG + 'Bent_Over_Barbell_Row/0.jpg', img2: IMG + 'Bent_Over_Barbell_Row/1.jpg', tip: 'Kalluta sirge seljaga ~45° ette ja tõmba kang naba suunas.' },
-      { num: 11, name: 'Rinnalt surumine põrandal kangiga', en: 'Barbell Floor Press', equip: 'barbell', equipLabel: 'Sirge kang', muscle: 'chest', muscleLabel: 'Rind & Triitseps', sets: '4 × 8–10 kordust', img1: IMG + 'Barbell_Bench_Press_-_Medium_Grip/0.jpg', img2: IMG + 'Barbell_Bench_Press_-_Medium_Grip/1.jpg', tip: 'Langeta kang kontrollitult kuni õlavarred puudutavad matti ja suru üles.' },
-      { num: 12, name: 'Eeskükk sirge kangiga', en: 'Front Barbell Squat', equip: 'barbell', equipLabel: 'Sirge kang', muscle: 'legs', muscleLabel: 'Reie esiosa & Tuhar', sets: '3 × 8–10 kordust', img1: IMG + 'Front_Barbell_Squat/0.jpg', img2: IMG + 'Front_Barbell_Squat/1.jpg', tip: 'Hoia küünarnukid kõrgel üleval ja lasku sirge seljaga sügavale kükki.' },
-      { num: 13, name: 'Biitsepsi kõverdused EZ-kangiga', en: 'EZ-Bar Curl', equip: 'ezbar', equipLabel: 'EZ-kang', muscle: 'arms', muscleLabel: 'Biitseps', sets: '3 × 10–12 kordust', img1: IMG + 'EZ-Bar_Curl/0.jpg', img2: IMG + 'EZ-Bar_Curl/1.jpg', tip: 'Kõver kangi kuju säästab randmeid – keskendu lihase tunnetusele.' },
-      { num: 14, name: 'Prantsuse surumine EZ-kangiga', en: 'EZ-Bar Skullcrusher', equip: 'ezbar', equipLabel: 'EZ-kang', muscle: 'arms', muscleLabel: 'Triitseps', sets: '3 × 10–12 kordust', img1: IMG + 'EZ-Bar_Skullcrusher/0.jpg', img2: IMG + 'EZ-Bar_Skullcrusher/1.jpg', tip: 'Liiguta ainult küünarliigest, langetades kangi otsaesise suunas.' }
+      { id: 1, name: 'Hantlitega surumine lamades', en: 'Dumbbell Bench Press', equip: 'dumbbell', equipLabel: 'Hantlid', muscle: 'chest', muscleLabel: 'Rindkere', primaryText: 'Rindkere', secText: 'Õlad, Triitseps', primaryIds: ['dm-chest-1','dm-chest-2'], secIds: ['dm-shoulders-f1','dm-shoulders-f2','dm-triceps-1','dm-triceps-2'], sets: '3 × 10–12', img1: IMG + 'Dumbbell_Bench_Press/0.jpg', img2: IMG + 'Dumbbell_Bench_Press/1.jpg', steps: ['Lama selili pingil või matil, jalad kindlalt maas.', 'Hoia küünarnukke kehast umbes 45-kraadise nurga all.', 'Suru hantlid rinnalihase jõul üles kokku ja langeta kontrollitult.'] },
+      { id: 2, name: 'Hantlitega lendamine lamades', en: 'Dumbbell Flyes', equip: 'dumbbell', equipLabel: 'Hantlid', muscle: 'chest', muscleLabel: 'Rindkere', primaryText: 'Rindkere', secText: 'Õla esiosa', primaryIds: ['dm-chest-1','dm-chest-2'], secIds: ['dm-shoulders-f1','dm-shoulders-f2'], sets: '3 × 12–15', img1: IMG + 'Dumbbell_Flyes/0.jpg', img2: IMG + 'Dumbbell_Flyes/1.jpg', steps: ['Hoia küünarnukid kergelt kõverdatuna.', 'Langeta käed kaares külgedele, kuni tunned rinnas venitust.', 'Too hantlid kaares tagasi üles kokku.'] },
+      { id: 3, name: 'Hantlitega surumine üles', en: 'Dumbbell Shoulder Press', equip: 'dumbbell', equipLabel: 'Hantlid', muscle: 'shoulders', muscleLabel: 'Õlad', primaryText: 'Õlad', secText: 'Triitseps', primaryIds: ['dm-shoulders-f1','dm-shoulders-f2','dm-shoulders-b1','dm-shoulders-b2'], secIds: ['dm-triceps-1','dm-triceps-2'], sets: '3 × 10–12', img1: IMG + 'Dumbbell_Shoulder_Press/0.jpg', img2: IMG + 'Dumbbell_Shoulder_Press/1.jpg', steps: ['Istu sirge seljaga või seisa, kõhulihased pingul.', 'Suru hantlid kõrvade kõrguselt otse pea kohale.', 'Langeta raskused kontrollitult alla tagasi.'] },
+      { id: 4, name: 'Hantlite tõsted külgedele', en: 'Side Lateral Raise', equip: 'dumbbell', equipLabel: 'Hantlid', muscle: 'shoulders', muscleLabel: 'Õlad', primaryText: 'Õla keskosa', secText: 'Ülaselg', primaryIds: ['dm-shoulders-f1','dm-shoulders-f2'], secIds: ['dm-back'], sets: '3 × 12–15', img1: IMG + 'Side_Lateral_Raise/0.jpg', img2: IMG + 'Side_Lateral_Raise/1.jpg', steps: ['Kalluta ülakeha kergelt ettepoole.', 'Tõsta hantlid külgedele õlgade kõrgusele.', 'Langeta raskused aeglaselt alla ilma hoogu andmata.'] },
+      { id: 5, name: 'Ühe käega tõmme hantliga', en: 'One-Arm Dumbbell Row', equip: 'dumbbell', equipLabel: 'Hantlid', muscle: 'back', muscleLabel: 'Selg', primaryText: 'Selja lailihas', secText: 'Biitseps, Õla tagaosa', primaryIds: ['dm-back'], secIds: ['dm-biceps-1','dm-biceps-2','dm-shoulders-b1','dm-shoulders-b2'], sets: '3 × 10–12 (käsi)', img1: IMG + 'One-Arm_Dumbbell_Row/0.jpg', img2: IMG + 'One-Arm_Dumbbell_Row/1.jpg', steps: ['Toeta üks käsi ja põlv pingile või diivanile, selg täiesti sirge.', 'Tõmba hantel puusa suunas, surudes abaluu taha.', 'Siruta käsi kontrollitult alla tagasi.'] },
+      { id: 6, name: 'Väljaasted hantlitega', en: 'Dumbbell Lunges', equip: 'dumbbell', equipLabel: 'Hantlid', muscle: 'legs', muscleLabel: 'Jalad & Tuhar', primaryText: 'Reie esiosa, Tuhar', secText: 'Reie tagaosa', primaryIds: ['dm-quads-1','dm-quads-2','dm-glutes-1','dm-glutes-2'], secIds: ['dm-ham-1','dm-ham-2'], sets: '3 × 10–12 (jalg)', img1: IMG + 'Dumbbell_Lunges/0.jpg', img2: IMG + 'Dumbbell_Lunges/1.jpg', steps: ['Astu pikk samm ette, hoides ülakeha sirgena.', 'Langeta tagumine põlv peaaegu põrandani.', 'Tõuka eesmise kannaga end tagasi algasendisse.'] },
+      { id: 7, name: 'Rumeenia jõutõmme hantlitega', en: 'Stiff-Legged Dumbbell Deadlift', equip: 'dumbbell', equipLabel: 'Hantlid', muscle: 'legs', muscleLabel: 'Jalad & Tuhar', primaryText: 'Reie tagaosa, Tuhar', secText: 'Alaselg', primaryIds: ['dm-ham-1','dm-ham-2','dm-glutes-1','dm-glutes-2'], secIds: ['dm-back'], sets: '3 × 10–12', img1: IMG + 'Stiff-Legged_Dumbbell_Deadlift/0.jpg', img2: IMG + 'Stiff-Legged_Dumbbell_Deadlift/1.jpg', steps: ['Hoia põlved kergelt pehmed ja lükka puusad taha.', 'Libista hantlid sirge seljaga mööda reisi alla.', 'Suru puusad ette tagasi algasendisse.'] },
+      { id: 8, name: 'Jõutõmme sirge kangiga', en: 'Barbell Deadlift', equip: 'barbell', equipLabel: 'Sirge kang', muscle: 'back', muscleLabel: 'Selg', primaryText: 'Selg, Tuhar, Reie tagaosa', secText: 'Reie esiosa', primaryIds: ['dm-back','dm-glutes-1','dm-glutes-2','dm-ham-1','dm-ham-2'], secIds: ['dm-quads-1','dm-quads-2'], sets: '3 × 6–8', img1: IMG + 'Barbell_Deadlift/0.jpg', img2: IMG + 'Barbell_Deadlift/1.jpg', steps: ['Seisa nii, et kang on jalalaba keskosa kohal.', 'Pinguta selg sirgeks ja suru jalgadega läbi põranda.', 'Hoia kang kogu tõste vältel jalgade lähedal.'] },
+      { id: 9, name: 'Kangi tõmbed ettekallutatult', en: 'Bent Over Barbell Row', equip: 'barbell', equipLabel: 'Sirge kang', muscle: 'back', muscleLabel: 'Selg', primaryText: 'Selja lailihas, Ülaselg', secText: 'Biitseps', primaryIds: ['dm-back'], secIds: ['dm-biceps-1','dm-biceps-2'], sets: '3 × 8–10', img1: IMG + 'Bent_Over_Barbell_Row/0.jpg', img2: IMG + 'Bent_Over_Barbell_Row/1.jpg', steps: ['Kalluta sirge seljaga ülakeha umbes 45 kraadi ette.', 'Tõmba kang naba suunas, surudes küünarnukid taha.', 'Langeta kang kontrollitult alla.'] },
+      { id: 10, name: 'Rinnalt surumine põrandal kangiga', en: 'Barbell Floor Press', equip: 'barbell', equipLabel: 'Sirge kang', muscle: 'chest', muscleLabel: 'Rindkere', primaryText: 'Rindkere', secText: 'Triitseps, Õlad', primaryIds: ['dm-chest-1','dm-chest-2'], secIds: ['dm-triceps-1','dm-triceps-2','dm-shoulders-f1','dm-shoulders-f2'], sets: '4 × 8–10', img1: IMG + 'Barbell_Bench_Press_-_Medium_Grip/0.jpg', img2: IMG + 'Barbell_Bench_Press_-_Medium_Grip/1.jpg', steps: ['Lama selili matil, põlved kõverdatud, jalatallad maas.', 'Langeta kang kontrollitult kuni õlavarred puudutavad põrandat.', 'Suru kang plahvatuslikult üles algasendisse.'] },
+      { id: 11, name: 'Eeskükk sirge kangiga', en: 'Front Barbell Squat', equip: 'barbell', equipLabel: 'Sirge kang', muscle: 'legs', muscleLabel: 'Jalad & Tuhar', primaryText: 'Reie esiosa, Tuhar', secText: 'Kõhulihased', primaryIds: ['dm-quads-1','dm-quads-2','dm-glutes-1','dm-glutes-2'], secIds: ['dm-core'], sets: '3 × 8–10', img1: IMG + 'Front_Barbell_Squat/0.jpg', img2: IMG + 'Front_Barbell_Squat/1.jpg', steps: ['Aseta kang õlgade esiosale ja hoia küünarnukid kõrgel.', 'Lasku kükki, hoides rinna üleval ja selja sirge.', 'Suru kandadelt end tagasi püsti.'] },
+      { id: 12, name: 'Biitsepsi kõverdused EZ-kangiga', en: 'EZ-Bar Curl', equip: 'ezbar', equipLabel: 'EZ-kang', muscle: 'arms', muscleLabel: 'Käed', primaryText: 'Biitseps', secText: 'Küünarvarred', primaryIds: ['dm-biceps-1','dm-biceps-2'], secIds: [], sets: '3 × 10–12', img1: IMG + 'EZ-Bar_Curl/0.jpg', img2: IMG + 'EZ-Bar_Curl/1.jpg', steps: ['Hoia EZ-kangi nurga alt, mis on randmetele mugav.', 'Suru küünarnukid külgede vastu ja kõverda kang üles.', 'Ära kiiguta keha hooga kaasa.'] },
+      { id: 13, name: 'Prantsuse surumine EZ-kangiga', en: 'EZ-Bar Skullcrusher', equip: 'ezbar', equipLabel: 'EZ-kang', muscle: 'arms', muscleLabel: 'Käed', primaryText: 'Triitseps', secText: 'Õla esiosa', primaryIds: ['dm-triceps-1','dm-triceps-2'], secIds: ['dm-shoulders-f1','dm-shoulders-f2'], sets: '3 × 10–12', img1: IMG + 'EZ-Bar_Skullcrusher/0.jpg', img2: IMG + 'EZ-Bar_Skullcrusher/1.jpg', steps: ['Lama selili pingil või matil, kang sirgetel kätel ülal.', 'Kõverda ainult küünarnukke, langetades kangi otsaesise suunas.', 'Siruta käed triitsepsi jõul tagasi üles.'] }
     ];
-    let currentEquip = 'all';
-    let currentMuscle = 'all';
+    let curEquip = 'all';
+    let curMuscle = 'all';
 
-    function setEquipment(eq) {
-      currentEquip = eq;
-      document.querySelectorAll('.eq-btn').forEach(btn => {
-        btn.className = btn.dataset.eq === eq
-          ? 'eq-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-500 text-zinc-950 cursor-pointer'
-          : 'eq-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-zinc-900 text-zinc-300 border border-zinc-800 cursor-pointer';
+    const MUSCLE_NAMES = {
+      all: 'Kõik lihased',
+      chest: 'Rindkere',
+      back: 'Selg',
+      shoulders: 'Õlad',
+      legs: 'Jalad & Tuhar',
+      arms: 'Käed',
+      core: 'Kõhulihased'
+    };
+
+    function selectEquip(eq) {
+      curEquip = eq;
+      document.querySelectorAll('.eq-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.eq === eq);
       });
-      renderExercises();
+      renderList();
     }
 
-    function setMuscle(m) {
-      currentMuscle = m;
-      document.querySelectorAll('.m-btn').forEach(btn => {
-        btn.className = btn.dataset.m === m
-          ? 'm-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-red-500/20 text-red-400 border border-red-500/40 cursor-pointer'
-          : 'm-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-900 text-zinc-400 cursor-pointer';
+    function selectMuscle(m) {
+      curMuscle = m;
+      document.querySelectorAll('.m-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.m === m);
       });
-      renderExercises();
+      document.querySelectorAll('.muscle').forEach(el => {
+        el.classList.toggle('selected', el.dataset.m === m);
+      });
+      document.getElementById('selected-muscle-badge').textContent = MUSCLE_NAMES[m] || 'Kõik lihased';
+      document.getElementById('list-heading').textContent = m === 'all' ? 'Kõik harjutused' : MUSCLE_NAMES[m] + ' – harjutused';
+      renderList();
     }
 
-    function renderExercises() {
-      const filtered = EXERCISES.filter(ex => {
-        const matchE = currentEquip === 'all' || ex.equip === currentEquip;
-        const matchM = currentMuscle === 'all' || ex.muscle === currentMuscle;
-        return matchE && matchM;
+    function resetFilters() {
+      selectEquip('all');
+      selectMuscle('all');
+    }
+
+    function renderList() {
+      const list = EXERCISES.filter(ex => {
+        const okE = curEquip === 'all' || ex.equip === curEquip;
+        const okM = curMuscle === 'all' || ex.muscle === curMuscle;
+        return okE && okM;
       });
 
-      const grid = document.getElementById('exercise-grid');
-      grid.innerHTML = filtered.map(ex => {
-        const ytLink = 'https://www.youtube' + '.com/results?search_query=' + encodeURIComponent(ex.en + ' exercise animation');
-        return `
-          <div class="bg-[#13161f] border border-zinc-800 rounded-2xl p-4 flex flex-col justify-between shadow-lg hover:border-amber-500/40 transition-all">
-            <div>
-              <div class="flex items-start justify-between gap-3 mb-3">
-                <div class="flex items-center gap-3">
-                  <span class="w-9 h-9 rounded-xl bg-emerald-600 text-white font-black text-base flex items-center justify-center shrink-0 shadow">${ex.num}</span>
-                  <div>
-                    <h3 class="font-bold text-white text-sm leading-tight">${ex.name}</h3>
-                    <div class="flex items-center gap-2 mt-1">
-                      <span class="text-[11px] font-bold text-amber-400">${ex.sets}</span>
-                      <span class="text-zinc-600">•</span>
-                      <span class="text-[11px] text-zinc-400">${ex.equipLabel}</span>
-                    </div>
-                  </div>
-                </div>
-                <span class="text-[10px] font-bold px-2.5 py-1 rounded-lg bg-red-500/15 text-red-400 border border-red-500/30 whitespace-nowrap">${ex.muscleLabel}</span>
-              </div>
+      document.getElementById('ex-count').textContent = list.length + ' harjutust';
+      const grid = document.getElementById('ex-grid');
 
-              <div class="grid grid-cols-2 gap-2 my-3 bg-white rounded-xl p-2 overflow-hidden">
-                <div class="relative">
-                  <img src="${ex.img1}" alt="${ex.en} algus" class="w-full h-36 object-contain rounded-lg" loading="lazy" />
-                  <span class="absolute bottom-1 left-1 bg-zinc-900/85 text-white text-[9px] font-bold px-1.5 py-0.5 rounded">1. ALGUS</span>
-                </div>
-                <div class="relative">
-                  <img src="${ex.img2}" alt="${ex.en} lõpp" class="w-full h-36 object-contain rounded-lg" loading="lazy" />
-                  <span class="absolute bottom-1 left-1 bg-red-600 text-white text-[9px] font-bold px-1.5 py-0.5 rounded">2. LÕPP</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="pt-2.5 border-t border-zinc-800/80 flex items-center justify-between gap-2">
-              <p class="text-[11px] text-zinc-400 leading-snug">${ex.tip}</p>
-              <a href="${ytLink}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-zinc-800 hover:bg-red-600 text-white text-[11px] font-semibold whitespace-nowrap transition-colors">▶ Video</a>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function toggleCalculator() {
-      document.getElementById('calculator-panel').classList.toggle('hidden');
-      calculatePlates();
-    }
-
-    function calculatePlates() {
-      const barW = parseFloat(document.getElementById('bar-select').value);
-      const target = parseFloat(document.getElementById('target-weight').value) || 0;
-      const resEl = document.getElementById('plates-result');
-
-      if (target <= barW) {
-        resEl.innerHTML = '<span class="text-zinc-400">Ainult tühi kang/hantel (' + barW + ' kg)</span>';
+      if (list.length === 0) {
+        grid.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:40px; color:#9ca3af; background:#141824; border-radius:16px; border:1px solid #262b3d;">Valitud filtritega harjutusi ei leitud.</div>';
         return;
       }
 
-      let rem = (target - barW) / 2;
-      const inventory = [
+      grid.innerHTML = list.map(ex => `
+        <div class="ex-card" onclick="openModal(${ex.id})">
+          <div class="ex-imgs">
+            <img src="${ex.img1}" alt="${ex.en} 1" loading="lazy" />
+            <img src="${ex.img2}" alt="${ex.en} 2" loading="lazy" />
+          </div>
+          <div class="ex-body">
+            <div>
+              <div style="display:flex; gap:6px; margin-bottom:6px; flex-wrap:wrap;">
+                <span class="tag tag-red">${ex.muscleLabel}</span>
+                <span class="tag tag-blue">${ex.equipLabel}</span>
+              </div>
+              <h3 style="font-size:15px; font-weight:700; color:#fff;">${ex.name}</h3>
+            </div>
+            <div style="margin-top:12px; padding-top:8px; border-top:1px solid #262b3d; display:flex; justify-content:space-between; font-size:12px;">
+              <span style="color:#fbbf24; font-weight:700;">${ex.sets}</span>
+              <span style="color:#60a5fa; font-weight:600;">Ava juhend →</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openModal(id) {
+      const ex = EXERCISES.find(x => x.id === id);
+      if (!ex) return;
+
+      document.getElementById('m-muscle-tag').textContent = ex.muscleLabel;
+      document.getElementById('m-equip-tag').textContent = ex.equipLabel;
+      document.getElementById('m-title').textContent = ex.name;
+      document.getElementById('m-en').textContent = ex.en;
+      document.getElementById('m-img1').src = ex.img1;
+      document.getElementById('m-img2').src = ex.img2;
+      document.getElementById('m-primary-text').textContent = ex.primaryText;
+      document.getElementById('m-sec-text').textContent = ex.secText || 'Puudub';
+      document.getElementById('m-sets-text').textContent = ex.sets;
+
+      document.getElementById('m-steps').innerHTML = ex.steps.map((s, i) => `
+        <div class="step-item">
+          <div class="step-num">${i + 1}</div>
+          <div>${s}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('m-yt-link').href = 'https://www.youtube' + '.com/results?search_query=' + encodeURIComponent(ex.en + ' exercise animation');
+
+      document.querySelectorAll('.dm-part').forEach(el => el.setAttribute('fill', '#374151'));
+      ex.secIds.forEach(sid => {
+        const el = document.getElementById(sid);
+        if (el) el.setAttribute('fill', '#f59e0b');
+      });
+      ex.primaryIds.forEach(sid => {
+        const el = document.getElementById(sid);
+        if (el) el.setAttribute('fill', '#ef4444');
+      });
+
+      document.getElementById('detail-modal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('detail-modal').classList.remove('open');
+    }
+
+    function toggleCalc() {
+      document.getElementById('calc-box').classList.toggle('hidden');
+      calcPlates();
+    }
+
+    function calcPlates() {
+      const bar = parseFloat(document.getElementById('bar-w').value);
+      const target = parseFloat(document.getElementById('target-w').value) || 0;
+      const res = document.getElementById('calc-res');
+
+      if (target <= bar) {
+        res.innerHTML = '<span style="color:#9ca3af;">Kasuta ainult tühja kangi/hantlit (' + bar + ' kg)</span>';
+        return;
+      }
+
+      let rem = (target - bar) / 2;
+      const plates = [
         { w: 15, max: 1 },
         { w: 10, max: 1 },
         { w: 5, max: 2 },
@@ -192,22 +423,22 @@
         { w: 1.25, max: 2 }
       ];
 
-      const chosen = [];
-      for (const p of inventory) {
-        let count = 0;
-        while (rem >= p.w && count < p.max) {
-          chosen.push(p.w);
+      const used = [];
+      for (const p of plates) {
+        let c = 0;
+        while (rem >= p.w && c < p.max) {
+          used.push(p.w);
           rem = Math.round((rem - p.w) * 100) / 100;
-          count++;
+          c++;
         }
       }
 
-      const badges = chosen.map(w => '<span class="px-2 py-1 rounded bg-amber-500/20 border border-amber-500/40 text-amber-300 font-bold">' + w + ' kg</span>').join(' ');
-      const warn = rem > 0 ? '<div class="text-red-400 mt-1 text-[11px]">* Puudu jääb ' + (rem * 2).toFixed(1) + ' kg</div>' : '';
-      resEl.innerHTML = '<div class="flex flex-wrap items-center gap-1.5"><span class="text-zinc-400">Kummalegi poole:</span>' + (badges || '0 kg') + '</div>' + warn;
+      const badges = used.map(w => '<span style="background:rgba(245,158,11,0.2); border:1px solid rgba(245,158,11,0.4); color:#fbbf24; padding:2px 8px; border-radius:6px; font-weight:700;">' + w + ' kg</span>').join(' ');
+      const warn = rem > 0 ? '<div style="color:#f87171; font-size:11px; margin-top:4px;">* Komplekti ketastest jääb puudu ' + (rem * 2).toFixed(1) + ' kg</div>' : '';
+      res.innerHTML = '<div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;"><span style="color:#9ca3af;">Kummalegi poole:</span>' + (badges || '0 kg') + '</div>' + warn;
     }
 
-    renderExercises();
+    renderList();
   </script>
 </body>
 </html>
