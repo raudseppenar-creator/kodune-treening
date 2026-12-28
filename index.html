@@ -77,38 +77,68 @@
       <div id="calc-res" style="font-size:12px;"></div>
     </div>
   </div>
-  <div id="plan-box" class="hidden" style="background:#121722; border-bottom:1px solid #262b3d; padding:18px 20px;">
+   <div id="plan-box" class="hidden" style="background:#121722; border-bottom:1px solid #262b3d; padding:20px;">
     <div class="container">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-        <strong style="color:#34d399; font-size:15px;">📋 3-päevane kodune treeningkava (108 kg komplektile)</strong>
-        <button class="btn" onclick="togglePlan()">✕ Sulge kava</button>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <strong style="color:#34d399; font-size:15px;">🎯 Personaalne treeningkava ja kehamõõtude jälgija</strong>
+        <button class="btn" onclick="togglePlan()">✕ Sulge</button>
       </div>
-      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:14px; font-size:12px;">
-        <div class="card" style="padding:14px;">
-          <strong style="color:#60a5fa; display:block; margin-bottom:8px;">1. PÄEV: Ülakeha (Surumine)</strong>
-          <label style="display:block; margin-bottom:5px;"><input type="checkbox"> Hantlitega surumine lamades (3×10–12)</label>
-          <label style="display:block; margin-bottom:5px;"><input type="checkbox"> Kätekõverdused jalad kõrgemal (3×8–15)</label>
-          <label style="display:block; margin-bottom:5px;"><input type="checkbox"> Hantlitega surumine üles (3×10–12)</label>
-          <label style="display:block; margin-bottom:5px;"><input type="checkbox"> Hantlite tõsted külgedele (3×12–15)</label>
-          <label style="display:block;"><input type="checkbox"> Prantsuse surumine EZ-kangiga (3×10–12)</label>
+
+      <div class="card" style="padding:16px; margin-bottom:16px; background:#0d1017;">
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(140px, 1fr)); gap:10px; margin-bottom:12px;">
+          <div>
+            <label style="font-size:11px; color:#9ca3af; display:block; margin-bottom:4px;">Pikkus (cm)</label>
+            <input type="number" id="u-height" placeholder="180" style="width:100%;" />
+          </div>
+          <div>
+            <label style="font-size:11px; color:#9ca3af; display:block; margin-bottom:4px;">Kaal (kg)</label>
+            <input type="number" id="u-weight" placeholder="82" style="width:100%;" />
+          </div>
+          <div>
+            <label style="font-size:11px; color:#9ca3af; display:block; margin-bottom:4px;">Eesmärk</label>
+            <select id="u-goal" style="width:100%;">
+              <option value="muscle">Lihasmassi kasv</option>
+              <option value="fatloss">Rasvapõletus / toonus</option>
+              <option value="strength">Jõu suurendamine</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size:11px; color:#9ca3af; display:block; margin-bottom:4px;">Eelislihas (fookus)</label>
+            <select id="u-focus" style="width:100%;">
+              <option value="all">Kogu keha tasakaalus</option>
+              <option value="chest">Rindkere & Õlad</option>
+              <option value="arms">Käed (Biitseps/Triitseps)</option>
+              <option value="back">Selg & Rüht</option>
+              <option value="legs">Jalad & Tuhar</option>
+            </select>
+          </div>
         </div>
-        <div class="card" style="padding:14px;">
-          <strong style="color:#fbbf24; display:block; margin-bottom:8px;">2. PÄEV: Alakeha & Kõht</strong>
-          <label style="display:block; margin-bottom:5px;"><input type="checkbox"> Eeskükk sirge kangiga (3×8–10)</label>
-          <label style="display:block; margin-bottom:5px;"><input type="checkbox"> Rumeenia jõutõmme hantlitega (3×10–12)</label>
-          <label style="display:block; margin-bottom:5px;"><input type="checkbox"> Väljaasted hantlitega (3×10 jalg)</label>
-          <label style="display:block; margin-bottom:5px;"><input type="checkbox"> Puusatõsted kangiga (3×12–15)</label>
-          <label style="display:block;"><input type="checkbox"> Plank (3×45s) + Vene pöörded (3×20)</label>
+
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(120px, 1fr)); gap:10px; padding-top:10px; border-top:1px solid #262b3d; margin-bottom:12px;">
+          <div>
+            <label style="font-size:10px; color:#9ca3af; display:block;">Rind (cm)</label>
+            <input type="number" id="m-chest" placeholder="102" style="width:100%;" />
+          </div>
+          <div>
+            <label style="font-size:10px; color:#9ca3af; display:block;">Vöökoht (cm)</label>
+            <input type="number" id="m-waist" placeholder="86" style="width:100%;" />
+          </div>
+          <div>
+            <label style="font-size:10px; color:#9ca3af; display:block;">Biitseps (cm)</label>
+            <input type="number" id="m-arm" placeholder="36" style="width:100%;" />
+          </div>
+          <div>
+            <label style="font-size:10px; color:#9ca3af; display:block;">Reis (cm)</label>
+            <input type="number" id="m-thigh" placeholder="58" style="width:100%;" />
+          </div>
         </div>
-        <div class="card" style="padding:14px;">
-          <strong style="color:#f87171; display:block; margin-bottom:8px;">3. PÄEV: Ülakeha (Tõmbamine)</strong>
-          <label style="display:block; margin-bottom:5px;"><input type="checkbox"> Jõutõmme sirge kangiga (3×6–8)</label>
-          <label style="display:block; margin-bottom:5px;"><input type="checkbox"> Kangi tõmbed ettekallutatult (3×8–10)</label>
-          <label style="display:block; margin-bottom:5px;"><input type="checkbox"> Ühe käega tõmme hantliga (3×10–12)</label>
-          <label style="display:block; margin-bottom:5px;"><input type="checkbox"> Lendamine ettekallutatult (3×12–15)</label>
-          <label style="display:block;"><input type="checkbox"> Biitseps EZ-kangiga + Haamerkõverdused</label>
-        </div>
+
+        <button class="btn btn-gold" onclick="generateSmartPlan()" style="width:100%; padding:10px; font-size:13px;">
+          ⚡ Koosta minu kava ja salvesta mõõdud
+        </button>
       </div>
+
+      <div id="smart-plan-output"></div>
     </div>
   </div>
   <main class="container" style="padding:0 20px 40px;">
@@ -405,6 +435,72 @@
     function closeModal() { document.getElementById('detail-modal').classList.remove('open'); }
     function toggleCalc() { document.getElementById('calc-box').classList.toggle('hidden'); calcPlates(); }
     function togglePlan() { document.getElementById('plan-box').classList.toggle('hidden'); }
+        function generateSmartPlan() {
+      const h = parseFloat(document.getElementById('u-height').value) || 180;
+      const w = parseFloat(document.getElementById('u-weight').value) || 80;
+      const goal = document.getElementById('u-goal').value;
+      const focus = document.getElementById('u-focus').value;
+
+      const stats = {
+        h, w, goal, focus,
+        chest: document.getElementById('m-chest').value,
+        waist: document.getElementById('m-waist').value,
+        arm: document.getElementById('m-arm').value,
+        thigh: document.getElementById('m-thigh').value,
+        date: new Date().toLocaleDateString('et-EE')
+      };
+      localStorage.setItem('gym_user_stats', JSON.stringify(stats));
+
+      const bmi = (w / ((h / 100) * (h / 100))).toFixed(1);
+      const protein = Math.round(w * (goal === 'fatloss' ? 2.0 : 1.7));
+
+      const schemes = {
+        muscle: { title: 'Lihasmassi kasvatamine', sets: '3–4 × 8–12 kordust', rest: '60–90 sek', desc: 'Vali raskus, millega viimased 2 kordust on pingutavad, kuid tehnika püsib puhas.' },
+        fatloss: { title: 'Rasvapõletus ja toonus', sets: '3 × 12–15 kordust', rest: '30–45 sek', desc: 'Lühemad pausid hoiavad pulsi kõrgel ja kulutavad rohkem energiat.' },
+        strength: { title: 'Jõu suurendamine', sets: '4 × 5–8 kordust', rest: '2–3 min', desc: 'Kasuta suuremaid raskusi kangil ja hantlitel, keskendudes plahvatuslikule tõstele.' }
+      };
+      const s = schemes[goal];
+
+      const extraFocus = {
+        all: 'Kõik lihasgrupid saavad võrdse koormuse.',
+        chest: 'Lisaharjutus 1. ja 3. päeval: Hantlitega lendamine (3×12) + Kätekõverdused (2×max).',
+        arms: 'Lisaharjutus 1. ja 3. päeval: Haamerkõverdused hantlitega (3×12) + Triitsepsi sirutus üle pea (3×12).',
+        back: 'Lisaharjutus 1. ja 3. päeval: Ühe käega tõmme hantliga (3×12) + Õlakehitused (3×15).',
+        legs: 'Lisaharjutus 2. päeval: Goblet kükk hantliga (3×12) + Puusatõsted kangiga (3×15).'
+      };
+
+      document.getElementById('smart-plan-output').innerHTML = `
+        <div class="card" style="border-color:#10b981; background:#141b26; margin-bottom:14px;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; margin-bottom:10px;">
+            <div>
+              <span class="tag tag-blue">KMI: ${bmi}</span>
+              <span class="tag tag-red" style="margin-left:4px;">Valguvajadus: ~${protein} g/päevas</span>
+            </div>
+            <span style="font-size:11px; color:#34d399;">✓ Andmed salvestatud (${stats.date})</span>
+          </div>
+          <h3 style="font-size:15px; color:#fff; margin-bottom:4px;">Soovituslik režiim: ${s.title}</h3>
+          <p style="font-size:12px; color:#d4d4d8; margin-bottom:6px;"><strong>Maht:</strong> ${s.sets} &nbsp;|&nbsp; <strong>Puhkus seeriate vahel:</strong> ${s.rest}</p>
+          <p style="font-size:12px; color:#9ca3af; margin-bottom:8px;">${s.desc}</p>
+          <div style="background:#0d1017; padding:10px; border-radius:10px; font-size:12px; color:#fbbf24;">
+            ⭐ <strong>Fookuse soovitus:</strong> ${extraFocus[focus]}
+          </div>
+        </div>
+      `;
+    }
+
+    (function loadSavedStats() {
+      const saved = JSON.parse(localStorage.getItem('gym_user_stats') || 'null');
+      if (!saved) return;
+      if (saved.h) document.getElementById('u-height').value = saved.h;
+      if (saved.w) document.getElementById('u-weight').value = saved.w;
+      if (saved.goal) document.getElementById('u-goal').value = saved.goal;
+      if (saved.focus) document.getElementById('u-focus').value = saved.focus;
+      if (saved.chest) document.getElementById('m-chest').value = saved.chest;
+      if (saved.waist) document.getElementById('m-waist').value = saved.waist;
+      if (saved.arm) document.getElementById('m-arm').value = saved.arm;
+      if (saved.thigh) document.getElementById('m-thigh').value = saved.thigh;
+      generateSmartPlan();
+    })();
     function calcPlates() {
       const bar = parseFloat(document.getElementById('bar-w').value);
       const target = parseFloat(document.getElementById('target-w').value) || 0;
